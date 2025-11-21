@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packet Tracer Commands</title>
+    <link rel="icon" type="image/png" href="C.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+            background: #1e40af;
+        }
+
+        /* Welcome Message Styles */
+        .welcome-message {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px 40px;
+            margin: 20px auto 40px auto;
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2),
+                        0 5px 15px rgba(0, 0, 0, 0.15),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            animation: slideDown 1.2s ease-out, pulse 3s infinite 2s;
+        }
+
+        .welcome-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #5a67d8, #4c51bf);
+            z-index: 1;
+        }
+
+        .welcome-message::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0) 50%,
+                rgba(255, 255, 255, 0.1) 100%
+            );
+            transform: rotate(30deg);
+            z-index: 0;
+        }
+
+        .welcome-text {
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.8em;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .welcome-subtext {
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-top: 10px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.3px;
+        }
+
+        .scroll-indicator {
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 2em;
+            animation: bounce 2s infinite;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2),
+                            0 5px 15px rgba(0, 0, 0, 0.15),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3),
+                            0 5px 15px rgba(102, 126, 234, 0.25),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            }
+            100% {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2),
+                            0 5px 15px rgba(0, 0, 0, 0.15),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Rest of your existing CSS styles */
+        h1 {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            font-size: 2.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 30px 0 20px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-size: 1.8em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .table-container {
+            max-width: 1100px;
+            margin: 0 auto 40px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            flex: 1;
+            background: #ffffff;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12),
+                        0 8px 24px rgba(0, 0, 0, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+        }
+
+        .table-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #5a67d8, #4c51bf);
+            z-index: 1;
+        }
+
+        .table-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.15),
+                        0 12px 30px rgba(0, 0, 0, 0.12),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            margin: 0;
+            background: #ffffff;
+        }
+        
+        thead {
+            background: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+        }
+        
+        th {
+            background: #667eea;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 20px 28px;
+            text-align: center;
+            font-size: 15px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            letter-spacing: 0.5px;
+            border: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        
+        th:hover {
+            background: #5a67d8;
+        }
+        
+        th:first-child {
+            padding-left: 32px;
+        }
+        
+        th:last-child {
+            padding-right: 32px;
+        }
+        
+        tbody {
+            background: #ffffff;
+        }
+        
+        td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 18px 28px;
+            text-align: left;
+            position: relative;
+            color: #1f2937;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 1.7;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+        }
+        
+        td:first-child {
+            padding-left: 32px;
+            font-weight: 600;
+            color: #111827;
+            font-family: 'Courier New', 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+        
+        td:last-child {
+            padding-right: 32px;
+            color: #374151;
+            font-weight: 400;
+        }
+        
+        tr {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        
+        tr:nth-child(odd) td {
+            background: #ffffff;
+        }
+        
+        tr:hover {
+            box-shadow: inset 4px 0 0 #667eea;
+        }
+        
+        tr:hover td {
+            background: #f0f4ff;
+            color: #1e40af;
+            padding-left: 36px;
+        }
+        
+        tr:hover td:first-child {
+            color: #667eea;
+            font-weight: 700;
+            padding-left: 36px;
+        }
+        
+        tr:hover td:last-child {
+            padding-right: 36px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Column separator with improved styling */
+        th:first-child::after,
+        td:first-child::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 15%;
+            bottom: 15%;
+            width: 2px;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                #e5e7eb 30%, 
+                #e5e7eb 70%, 
+                transparent 100%);
+            opacity: 0.6;
+        }
+        
+        th:first-child::after {
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.4) 30%, 
+                rgba(255, 255, 255, 0.4) 70%, 
+                transparent 100%);
+            opacity: 1;
+        }
+        
+        tr:hover td:first-child::after {
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(102, 126, 234, 0.3) 30%, 
+                rgba(102, 126, 234, 0.3) 70%, 
+                transparent 100%);
+        }
+        
+        /* Footer styles */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 2px;
+        }
+        
+        .developer {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 1);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
+            position: relative;
+            padding: 0 5px;
+        }
+
+        .footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: width 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                         0 2px 10px rgba(102, 126, 234, 0.8);
+        }
+
+        .footer a:hover::after {
+            width: 100%;
+        }
+
+        .version {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-left: 10px;
+            font-size: 0.8em;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .welcome-message {
+                padding: 20px 30px;
+                margin: 15px auto 30px auto;
+            }
+            
+            .welcome-text {
+                font-size: 1.5em;
+            }
+            
+            .welcome-subtext {
+                font-size: 1em;
+            }
+            
+            .table-container {
+                max-width: 100%;
+                margin: 0 10px 30px 10px;
+                border-radius: 16px;
+            }
+            
+            th {
+                padding: 16px 20px;
+                font-size: 13px;
+            }
+            
+            th:first-child {
+                padding-left: 24px;
+            }
+            
+            th:last-child {
+                padding-right: 24px;
+            }
+            
+            td {
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+            
+            td:first-child {
+                padding-left: 24px;
+                font-size: 13px;
+            }
+            
+            td:last-child {
+                padding-right: 24px;
+            }
+            
+            tr:hover td {
+                padding-left: 28px;
+            }
+            
+            tr:hover td:first-child {
+                padding-left: 28px;
+            }
+            
+            .section-title {
+                margin: 25px 0 15px 0;
+                font-size: 1.5em;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+                margin-bottom: 30px;
+            }
+            
+            .welcome-message {
+                padding: 15px 20px;
+                margin: 10px auto 25px auto;
+            }
+            
+            .welcome-text {
+                font-size: 1.3em;
+            }
+            
+            .welcome-subtext {
+                font-size: 0.9em;
+            }
+            
+            .scroll-indicator {
+                font-size: 1.5em;
+            }
+
+            .table-container {
+                border-radius: 16px;
+                margin: 0 5px 25px 5px;
+            }
+            
+            th {
+                padding: 14px 16px;
+                font-size: 12px;
+                letter-spacing: 0.3px;
+            }
+            
+            th:first-child {
+                padding-left: 20px;
+            }
+            
+            th:last-child {
+                padding-right: 20px;
+            }
+            
+            td {
+                padding: 12px 16px;
+                font-size: 13px;
+                line-height: 1.6;
+            }
+            
+            td:first-child {
+                padding-left: 20px;
+                font-size: 12px;
+            }
+            
+            td:last-child {
+                padding-right: 20px;
+                font-size: 13px;
+            }
+            
+            tr:hover td {
+                padding-left: 24px;
+            }
+            
+            tr:hover td:first-child {
+                padding-left: 24px;
+            }
+            
+            tr:hover td:last-child {
+                padding-right: 24px;
+            }
+            
+            .footer {
+                font-size: 10.5px;
+                padding: 17px;
+                margin-top: 50px;
+            }
+            
+            .section-title {
+                margin: 20px 0 15px 0;
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Packet Tracer Commands</h1>
+    
+    <!-- Welcome Message -->
+    <div class="welcome-message">
+        <div class="welcome-text">Wech Marhba Bek !</div>
+        <div class="welcome-subtext">Scroll Down To See All PT Cmds :))</div>
+        <div class="scroll-indicator">↓</div>
+    </div>
+    
+    <h2 class="section-title">PC COMMANDS</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>CMDs</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>IPCONFIG</td>
+                    <td>Shows the PC's IP address, subnet mask, and default gateway</td>
+                </tr>
+                <tr>
+                    <td>PING 10.0.0.1</td>
+                    <td>Tests connection to the local router or to a PC on another network</td>
+                </tr>
+                <tr>
+                    <td>TELNET 10.0.0.1</td>
+                    <td>Connects to a remote device using the TELNET protocol</td>
+                </tr>
+                <tr>
+                    <td>SSH -L USER 10.0.0.1</td>
+                    <td> connects to a remote device using the ssh protocol</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <h2 class="section-title">ROUTER COMMANDS</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>CMDs</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ENABLE (Router#)</td>
+                    <td>Enters Privileged EXEC mode</td>
+                </tr>
+                <tr>
+                    <td>DISABLE (Router>)</td>
+                    <td>Exits Privileged EXEC mode</td>
+                </tr>
+                <tr>
+                    <td>CONFIGURE TERMINAL "conf t"</td>
+                    <td>Enters Global Configuration mode</td>
+                </tr>
+                <tr>
+                    <td>INTERFACE "int" Gig0/0</td>
+                    <td>Enters Interface Configuration mode</td>
+                </tr>
+                <tr>
+                    <td>IP ADDRESS 10.0.0.1 255.0.0.0</td>
+                    <td>Adds IP address to router interface</td>
+                </tr>
+                <tr>
+                    <td>NO SHUTDOWN "no shut"</td>
+                    <td>Turns the interface ON</td>
+                </tr>
+                <tr>
+                    <td>EXIT "ex"</td>
+                    <td>Moves back one mode</td>
+                </tr>
+                <tr>
+                    <td>END</td>
+                    <td>Exits all configuration modes</td>
+                </tr>
+                <tr>
+                    <td>HOST NAME &lt;name&gt;</td>
+                    <td>Sets the device's name</td>
+                </tr>
+                <tr>
+                    <td>ENABLE SECRET &lt;password&gt;</td>
+                    <td>Sets an encrypted password</td>
+                </tr>
+                <tr>
+                    <td>ENABLE PASSWORD &lt;password&gt;</td>
+                    <td>Sets a plaintext password "less secure"</td>
+                </tr>
+                <tr>
+                    <td>BANNER MOTD # &lt;message&gt; #</td>
+                    <td>Sets a "Message of the Day"</td>
+                </tr>
+                <tr>
+                    <td>NO IP DOMAIN LOOKUP</td>
+                    <td>Disables automatic resolution of mistyped commands</td>
+                </tr>
+                <tr>
+                    <td>SHOW IP ROUTE</td>
+                    <td>Displays the router's routing table</td>
+                </tr>
+                <tr>
+                    <td>ROUTER RIP</td>
+                    <td>Enables RIP routing protocol</td>
+                </tr>
+                <tr>
+                    <td>VERSION 2</td>
+                    <td>Enables support for classless routing in RIP</td>
+                </tr>
+                <tr>
+                    <td>NETWORK 10.0.0.0</td>
+                    <td>Enables routers in the same protocol to learn about 10.0.0.0 and add it to their routing tables</td>
+                </tr>
+                <tr>
+                    <td>ROUTER OSPF 100</td>
+                    <td>Enable OSPF routing on the router. "100" is the OSPF process ID</td>
+                </tr>
+                <tr>
+                    <td>NETWORK 10.0.0.0 0.255.255.255 AREA 1</td>
+                    <td>OSPF configuration command on a router. "1" is the area ID</td>
+                </tr>
+                <tr>
+                    <td>IP ROUTING</td>
+                    <td>Enables IP routing on the router</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <h2 class="section-title">SWITCH COMMANDS</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>CMDs</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VLAN 10</td>
+                    <td>Creates VLAN 10 to logically separate devices</td>
+                </tr>
+                <tr>
+                    <td>NAME "AMINE"</td>
+                    <td>Assigns a name to identify the VLAN</td>
+                </tr>
+                <tr>
+                    <td>SHOW VLAN</td>
+                    <td>Displays the VLANs configuration</td>
+                </tr>
+                <tr>
+                    <td>INT F0/1</td>
+                    <td>Enters the interface configuration mode</td>
+                </tr>
+                <tr>
+                    <td>INT RANGE F0/1-2</td>
+                    <td>Enters the interface configuration mode for a range of interfaces</td>
+                </tr>
+                <tr>
+                    <td>SWITCHPORT MODE ACCESS</td>
+                    <td>Sets the port to access mode</td>
+                </tr>
+                <tr>
+                    <td>SWITCHPORT ACCESS VLAN 10</td>
+                    <td>Sets the port to access mode and assigns it to VLAN 10</td>
+                </tr>
+                <tr>
+                    <td>SWITCHPORT MODE TRUNK</td>
+                    <td>Sets the port to trunk mode</td>
+                </tr>
+                <tr>
+                    <td>INT G0/0.10</td>
+                    <td>Creates a subinterface for VLAN 10</td>
+                </tr>
+                <tr>
+                    <td>ENCAPSULATION DOT1Q 10</td>
+                    <td>Configures 802.1Q trunking for VLAN 10</td>
+                </tr>
+                <tr>
+                    <td>IP ADD 10.0.0.1 255.0.0.0</td>
+                    <td>Assigns IP address to the interface</td>
+                </tr>
+                <tr>
+                    <td>INT G0/0<br>NO SHUT</td>
+                    <td>Enables the physical interface</td>
+                </tr>
+                <tr>
+                    <td>INT VLAN 100</td>
+                    <td>Creates a virtual interface for VLAN 100</td>
+                </tr>
+                <tr>
+                    <td>INT VLAN 1</td>
+                    <td>Enters the interface configuration mode for VLAN 1</td>
+                </tr>
+                <tr>
+                    <td>IP DEFAULT-GATEWAY 10.0.0.1</td>
+                    <td>Sets the default gateway for the interface</td>
+                </tr>
+                <tr>
+                    <td>VTP DOMAIN AMINE.COM</td>
+                    <td>Sets the VTP domain name</td>
+                </tr>
+                <tr>
+                    <td>VTP MODE SERVER</td>
+                    <td>Sets the VTP mode to server</td>
+                </tr>
+                <tr>
+                    <td>VTP MODE CLIENT</td>
+                    <td>Sets the VTP mode to client</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- NEW TELNET COMMANDS TABLE -->
+    <h2 class="section-title">TELNET COMMANDS "Router"</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>CMDs</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td>HOSTNAME AMINE</td>
+                    <td>Sets the device's name</td>
+                </tr>
+                <tr>
+                    <td>ENABLE SECRET AMINE</td>
+                    <td>Sets an encrypted password</td>
+                </tr>
+                <tr>
+                    <td>INT G0/0</td>
+                    <td>Enters the interface configuration mode</td>
+                </tr>
+                <tr>
+                    <td>IP ADDRESS 10.0.0.1 255.0.0.0</td>
+                    <td>Assigns IP address to the interface</td>
+                </tr>
+                <tr>
+                    <td>NO SHUTDOWN</td>
+                    <td>Turns the interface ON</td>
+                </tr>
+                <tr>
+                    <td>EXIT</td>
+                    <td>Moves back one mode</td>
+                </tr>
+                <tr>
+                    <td>USERNAME AMINE PASSWORD 1234</td>
+                    <td>Creates a local user account for Telnet authentication</td>
+                </tr>
+                <tr>
+                    <td>LINE VTY 0 4</td>
+                    <td>Enters VTY line configuration mode</td>
+                </tr>
+                <tr>
+                    <td>LOGIN LOCAL</td>
+                    <td>Enables local username authentication for Telnet</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- NEW SSH COMMANDS TABLE -->
+    <h2 class="section-title">SSH COMMANDS "Router"</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>CMDs</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>IP DOMAIN-NAME AMINE.COM</td>
+                    <td>Sets the domain name for SSH key generation</td>
+                </tr>
+                <tr>
+                    <td>USERNAME AMINE PASSWORD 1234</td>
+                    <td>Creates a local user account for SSH authentication</td>
+                </tr>
+                <tr>
+                    <td>IP SSH VERSION 2</td>
+                    <td>Enables SSH version 2</td>
+                </tr>
+                <tr>
+                    <td>CRYPTO KEY GENERATE RSA</td>
+                    <td>Generates RSA key pair for SSH</td>
+                </tr>
+                <tr>
+                    <td>LINE VTY 0 15</td>
+                    <td>Enters VTY line configuration mode for 15 lines</td>
+                </tr>
+                <tr>
+                    <td>TRANSPORT INPUT SSH</td>
+                    <td>Accepts SSH connections on VTY lines</td>
+                </tr>
+                <tr>
+                    <td>LOGIN LOCAL</td>
+                    <td>Enables local username authentication for SSH</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="footer">
+        <p>Copyright © 2025 | <span class="developer">Developed by <a href="https://www.instagram.com/avvinex" target="_blank">AmineX</a> Dev.</span> <span class="version">V 2.0</span></p>
+    </div>
+</body>
+</html>
